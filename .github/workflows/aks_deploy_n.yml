@@ -51,6 +51,7 @@ jobs:
           docker buildx build \
             --platform linux/arm64 \
             --push \
+            --build-arg MODEL_IMAGE=corecontainers01.azurecr.io/aks-chars-sdg-classification-model:202503311305_88 \
             -t ${{ steps.image.outputs.ref }} .
 
       - name: Get AKS credentials
